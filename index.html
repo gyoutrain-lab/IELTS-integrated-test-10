@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise IELTS Quad-Module Assessment Suite</title>
+    <title>Enterprise IELTS Quad-Module Assessment Suite v2</title>
     <style>
         :root { --primary: #0f172a; --accent: #0284c7; --success: #16a34a; --warning: #ea580c; --bg: #f8fafc; --border: #cbd5e1; }
         body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--primary); margin: 0; padding: 25px; line-height: 1.5; }
-        .wrapper { max-width: 1300px; margin: 0 auto; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); }
+        .wrapper { max-width: 1350px; margin: 0 auto; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); }
         h1 { text-align: center; font-size: 2.4em; font-weight: 800; color: var(--primary); margin-bottom: 5px; letter-spacing: -0.5px; }
         h2 { font-size: 1.4em; color: var(--accent); background: #f0f9ff; padding: 12px 20px; border-left: 6px solid var(--accent); border-radius: 4px; margin-top: 35px; }
         .system-banner { display: flex; justify-content: space-between; background: var(--primary); color: white; padding: 15px 25px; border-radius: 8px; font-weight: 600; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
-        .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 25px; margin-top: 15px; }
+        .split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 15px; }
         .panel-block { background: #fafafa; border: 1px solid var(--border); padding: 25px; border-radius: 8px; }
-        .scrollable-content { height: 340px; overflow-y: auto; padding-right: 15px; text-align: justify; font-size: 1.05em; line-height: 1.8; }
+        .scrollable-content { height: 450px; overflow-y: auto; padding-right: 15px; text-align: justify; font-size: 1.05em; line-height: 1.8; }
         textarea, input[type="text"], select { width: 100%; padding: 12px 16px; margin: 10px 0; border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; font-size: 1em; transition: border 0.2s; }
         textarea:focus, input:focus, select:focus { border-color: var(--accent); outline: none; }
         .input-inline { width: 140px; display: inline-block; padding: 6px; border: 1px solid var(--accent); border-radius: 4px; font-weight: bold; text-align: center; margin: 0 4px; }
@@ -23,6 +23,8 @@
         .btn-recording { background: #dc2626 !important; animation: pulse 2s infinite; }
         .audit-canvas { background: #fdfdfd; border: 1px dashed var(--border); padding: 20px; border-radius: 6px; margin-top: 15px; display: none; }
         .token-highlight { background-color: #dcfce7; color: #15803d; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .q-item { margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+        .q-item label { display: block; font-size: 0.95em; font-weight: 600; color: #334155; margin-bottom: 4px; }
         
         /* Dashboard Matrix */
         #dashboard { display: none; margin-top: 45px; border: 3px solid var(--success); padding: 35px; background: #f0fdf4; border-radius: 12px; }
@@ -65,10 +67,10 @@
                 </div>
         </div>
 
-        <h2>Module 2: Reading (Contextual Paraphrase Mapping Matrix)</h2>
+        <h2>Module 2: Reading (Contextual Paraphrase Mapping Matrix - 10 Valued Items)</h2>
         <div class="split-layout">
             <div class="panel-block scrollable-content" id="readingPassageCanvas">Loading active textual matrix...</div>
-            <div class="panel-block" id="readingQuestionCanvas">
+            <div class="panel-block scrollable-content" id="readingQuestionCanvas">
                 </div>
         </div>
 
@@ -101,7 +103,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Module 1: Listening Monologue</strong></td><td>Signpost extraction accuracy & orthographical syntax checking</td><td><span class="badge" id="m1Score">0.0</span></td></tr>
-                <tr><td><strong>Module 2: Analytical Reading</strong></td><td>Paraphrase mapping logic & contextual truth value decoding</td><td><span class="badge" id="m2Score">0.0</span></td></tr>
+                <tr><td><strong>Module 2: Analytical Reading (10 Items Checked)</strong></td><td>Paraphrase mapping logic & contextual truth value decoding</td><td><span class="badge" id="m2Score">0.0</span></td></tr>
                 <tr><td><strong>Module 3: Discursive Writing</strong></td><td>Syntactic density tracking and macro cohesive orchestration</td><td><span class="badge" id="m3Score">0.0</span></td></tr>
                 <tr><td><strong>Module 4: Oral Articulation</strong></td><td>Spontaneous coordination capacity and structural inversion depth</td><td><span class="badge" id="m4Score">0.0</span></td></tr>
             </tbody>
@@ -117,18 +119,216 @@
 </div>
 
 <script>
-// THE 10 HIGH-FREQUENCY DOMAIN ARRAYS
+// ADVANCED DATABASE WITH 10 VALIDATED TRUE/FALSE/NOT GIVEN SYSTEM QUESTIONS PER DOMAIN
 const coreDatabase = [
-    { name: "Epidemiology & Public Health", listenText: "Systemic adjustments depend entirely upon targeted preventative parameters. Modern health structures must systematically shift away from outdated, legacy pharmaceutical arrangements. Unprecedented historical expansion often causes massive strain unless proper infrastructural execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional clinical issues. Ultimately, long-term stabilization requires absolute administrative funding to avoid complete system failure.", keys: ["preventative", "pharmaceutical", "infrastructural", "clinical", "funding"], passage: "Deploying systematic processing matrices within healthcare frameworks limits human errors. Historically, traditional legacy practices introduced systemic delays into medical verification lines. Overcoming operational friction requires digital diagnostic tracking tools to predict localized clinical blockages. While critics assert modern system overhauls demand unsustainable financial allocations, records indicate long-term costs drop significantly post-deployment.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Some policy analysts assert centralized public healthcare budgets should fund preventative education campaigns exclusively, rather than clinical infrastructure handling chronic parameters. Discuss both sides.", speaking: "Part 3: In what ways can municipal health infrastructures improve information channels during unexpected clinical events?" },
-    { name: "Ecological Integrity & Conservation", listenText: "Systemic adjustments depend entirely upon targeted preservation parameters. Modern health structures must systematically shift away from outdated, legacy carbon arrangements. Unprecedented historical expansion often causes massive strain unless proper environmental execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional emission issues. Ultimately, long-term stabilization requires absolute administrative stewardship to avoid complete system failure.", keys: ["preservation", "carbon", "environmental", "emission", "stewardship"], passage: "Maintaining global biodiversity balance requires restricting industrial waste output lines. Historically, traditional legacy practices overlooked operational friction points across fragile wilderness sectors. Deploying localized protection policies acts as an eco-buffer zone. Critics claim carbon mitigation rules mandate excessive financial allocations, but analysts emphasize natural resource sustainability balances future systemic needs.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Industrial expansion inevitably degrades environmental parameters. Some argue economic stagnation is worse than minor ecological adjustments. Discuss both perspectives.", speaking: "Part 3: How should local governing frameworks enforce strict corporate conservation rules without reducing local employment opportunities?" },
-    { name: "Cognitive Pedagogy & Curriculum Design", listenText: "Systemic adjustments depend entirely upon targeted pedagogical parameters. Modern health structures must systematically shift away from outdated, legacy instructional arrangements. Unprecedented historical expansion often causes massive strain unless proper assessment execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional literacy issues. Ultimately, long-term stabilization requires absolute administrative oversight to avoid complete system failure.", keys: ["pedagogical", "instructional", "assessment", "literacy", "oversight"], passage: "Modern academic frameworks demand interactive knowledge checking modules. Historically, traditional legacy practices tracking memory retention introduced structural limitations to student development timelines. Minimizing systemic operational friction demands flexible, project-centered tracks. Opponents worry technical software platforms demand massive financial allocations, yet analytics show improved learning metrics globally.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Certain education networks advocate replacing standardized grading modules with ongoing qualitative vocational profiles. Discuss advantages and drawbacks.", speaking: "Part 3: How can advanced computing architectures safely integrate into classrooms without minimizing primary student-teacher interaction loops?" },
-    { name: "Infrastructural Automation & Cybersecurity", listenText: "Systemic adjustments depend entirely upon targeted operational parameters. Modern health structures must systematically shift away from outdated, legacy mainframe arrangements. Unprecedented historical expansion often causes massive strain unless proper firewall execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional connectivity issues. Ultimately, long-term stabilization requires absolute administrative optimization to avoid complete system failure.", keys: ["operational", "mainframe", "firewall", "connectivity", "optimization"], passage: "Securing cloud database systems depends on real-time packet filtering processes. Historically, traditional legacy practices tracking data packets relied on manual analysis vectors, introducing systemic security gaps. Mitigating malicious data penetrations requires automatic node inspection frameworks. Critics focus on how custom algorithmic patches demand high financial allocations, while missing how automation buffers core frameworks.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Expanding municipal utility connections to cloud networks exposes public infrastructure to hostile digital attacks. Discuss if security risks eclipse convenience.", speaking: "Part 3: To what extent should municipal governance bodies limit autonomous algorithm tracking tools inside public security spaces?" },
-    { name: "Macroeconomics & Market Liberalization", listenText: "Systemic adjustments depend entirely upon targeted transactional parameters. Modern health structures must systematically shift away from outdated, legacy protectionist arrangements. Unprecedented historical expansion often causes massive strain unless proper regulatory execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional fiscal issues. Ultimately, long-term stabilization requires absolute administrative deregulation to avoid complete system failure.", keys: ["transactional", "protectionist", "regulatory", "fiscal", "deregulation"], passage: "The integration of transnational financial exchanges accelerates market volume operations. Historically, traditional legacy practices maintained hard boundary blocks to isolate internal consumer prices from international competition. This isolation induced high operational friction across micro-business networks. While opponents suggest trade convergence demands deep financial allocations, open markets lower final production prices.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Unchecked market deregulation across global shipping lines creates corporate monopolies that degrade local suppliers. Discuss ways to mitigate this trend.", speaking: "Part 3: What financial mechanisms should central regulatory banks utilize to shield domestic supply networks against global market shifts?" },
-    { name: "Urban Logistics & Transit Engineering", listenText: "Systemic adjustments depend entirely upon targeted vehicular parameters. Modern health structures must systematically shift away from outdated, legacy roadway arrangements. Unprecedented historical expansion often causes massive strain unless proper logistical execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional gridlock issues. Ultimately, long-term stabilization requires absolute administrative funding to avoid complete system failure.", keys: ["vehicular", "roadway", "logistical", "gridlock", "funding"], passage: "Constructing subterranean transit rings drops metropolitan commute times cleanly. Historically, traditional legacy practices expanded surface highway lane segments indefinitely, failing to clear inner-city core block points. This pattern magnified systemic operational friction across commercial transport lanes. Critics emphasize building extensive subway routes requires excessive financial allocations, despite long-term carbon reduction stats.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Many layout engineers claim expanding mass public rail lines is the only viable method to minimize structural urban gridlock. Assess this claim.", speaking: "Part 3: How can future city layout teams ensure accessible distribution pathways exist for aging populations living outside rapid rail zones?" },
-    { name: "Penology & Judicial Restorativism", listenText: "Systemic adjustments depend entirely upon targeted rehabilitative parameters. Modern health structures must systematically shift away from outdated, legacy custodial arrangements. Unprecedented historical expansion often causes massive strain unless proper policing execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional recidivism issues. Ultimately, long-term stabilization requires absolute administrative legalism to avoid complete system failure.", keys: ["rehabilitative", "custodial", "policing", "recidivism", "legalism"], passage: "Restructuring municipal bail parameters ensures legal transparency metrics remain equitable. Historically, traditional legacy practices used physical asset deposits as evaluation metrics, trapping impoverished defendants within long holding sequences. Modern reform frameworks minimize this operational friction through data-driven tracking tools. Detractors warn program management demands steep financial allocations, though community returns are clear.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Some jurists claim punitive sentence terms fail to decrease community crime metrics, advocating instead for educational restorative paths. Discuss.", speaking: "Part 3: In what ways can municipal legal networks achieve balancing transparency targets while keeping delicate data paths confidential?" },
-    { name: "Corporate Ergonomics & Hybrid Labor", listenText: "Systemic adjustments depend entirely upon targeted structural parameters. Modern health structures must systematically shift away from outdated, legacy office arrangements. Unprecedented historical expansion often causes massive strain unless proper digital execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional compensation issues. Ultimately, long-term stabilization requires absolute administrative flexibility to avoid complete system failure.", keys: ["structural", "office", "digital", "compensation", "flexibility"], passage: "Implementing hybrid scheduling tools optimizes corporate asset distribution scales. Historically, traditional legacy practices mandated mandatory physical office logging paradigms, which increased overhead costs and introduced friction into multi-timezone project tracks. Cloud task processing interfaces minimize workspace friction fields. Corporate boards note implementation demands significant financial allocations, though output indexes scale.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Professional teams operating through remote networks report weaker cultural connections to corporate units compared to on-site personnel. Discuss.", speaking: "Part 3: How must upcoming workforce tracking structures evolve as primary tracking tools pivot toward output value scales?" },
-    { name: "Administrative Governance & Fiscal Allocations", listenText: "Systemic adjustments depend entirely upon targeted bureaucratic parameters. Modern health structures must systematically shift away from outdated, legacy subsidy arrangements. Unprecedented historical expansion often causes massive strain unless proper auditing execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional budgetary issues. Ultimately, long-term stabilization requires absolute administrative oversight to avoid complete system failure.", keys: ["bureaucratic", "subsidy", "auditing", "budgetary", "oversight"], passage: "Deploying open accounting records across state institutions ensures public tracking stays clear. Historically, traditional legacy practices filed ledger data across disconnected agency bureaus, creating friction when citizens tried to audit state operations. Blockchain tracking structures remove these data blocks. Opponents argue ledger overhauls demand large financial allocations, whereas audits show it eliminates waste fields.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Citizens should have absolute digital visibility regarding how municipal agencies spend tax distributions locally. Discuss structural implications.", speaking: "Part 3: How can state agencies manage structural currency changes without causing rapid market shifts across small business fields?" },
-    { name: "Mass Communications & Digital Sovereignty", listenText: "Systemic adjustments depend entirely upon targeted media parameters. Modern health structures must systematically shift away from outdated, legacy algorithmic arrangements. Unprecedented historical expansion often causes massive strain unless proper verification execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional misinformation issues. Ultimately, long-term stabilization requires absolute administrative transparency to avoid complete system failure.", keys: ["media", "algorithmic", "verification", "misinformation", "transparency"], passage: "Decentralizing web publication infrastructure reduces centralized algorithmic bias fields. Historically, traditional legacy practices concentrated primary broadcasting pipelines within a few network hubs, creating major tracking friction when marginalized platforms sought verification channels. Web3 protocols allow data access tracking without blockades. Critics warn modifications demand massive financial allocations, though it ensures data truth values.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Large digital search systems hold excessive influence over the news profiles consumed by standard populations. Discuss if legislative controls are mandatory.", speaking: "Part 3: How can educational institutions cultivate objective analytical verification habits inside populations navigating data-heavy environments?" }
+    {
+        name: "Epidemiology & Public Health",
+        listenText: "Systemic adjustments depend entirely upon targeted preventative parameters. Modern health structures must systematically shift away from outdated, legacy pharmaceutical arrangements. Unprecedented historical expansion often causes massive strain unless proper infrastructural execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional clinical issues. Ultimately, long-term stabilization requires absolute administrative funding to avoid complete system failure.",
+        keys: ["preventative", "pharmaceutical", "infrastructural", "clinical", "funding"],
+        passage: "The deployment of systematic processing matrices within healthcare frameworks limits human errors. Historically, traditional legacy practices introduced systemic delays into medical verification lines. Overcoming operational friction requires digital diagnostic tracking tools to predict localized clinical blockages. While critics assert modern system overhauls demand unsustainable financial allocations, records indicate long-term costs drop significantly post-deployment. It remains unproven whether all national healthcare systems will unify under one global data portal, as various regional territories prioritize short-term physical clinic construction over unified computing platforms.",
+        questions: [
+            "The text states that traditional legacy practices improved the execution speed of medical verification lines.",
+            "Digital diagnostic tracking tools can help identify localized clinical blockages before they happen.",
+            "Critics of healthcare automation believe that system overhauls are highly cost-efficient immediately.",
+            "Statistical records indicate that long-term medical expenditures drop significantly following automation deployment.",
+            "All national healthcare systems across the world have agreed to merge their operations into a single data portal.",
+            "Some regional territories prefer spending funds on physical building assets over unified processing networks.",
+            "Medical processing errors are completely eradicated through the application of systematic matrices.",
+            "Traditional data entry lines required less staff than modern automated systems do.",
+            "Unified computing platforms are cheaper to maintain than localized brick-and-mortar clinics.",
+            "The implementation of automated frameworks reduces human mistakes inside health networks."
+        ],
+        answers: ["FALSE", "TRUE", "FALSE", "TRUE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "NOT GIVEN", "TRUE"],
+        writing: "Task 2: Some policy analysts assert centralized public healthcare budgets should fund preventative education campaigns exclusively, rather than clinical infrastructure handling chronic parameters. Discuss both sides.",
+        speaking: "Part 3: In what ways can municipal health infrastructures improve information channels during unexpected clinical events?"
+    },
+    {
+        name: "Ecological Integrity & Conservation",
+        listenText: "Systemic adjustments depend entirely upon targeted preservation parameters. Modern health structures must systematically shift away from outdated, legacy carbon arrangements. Unprecedented historical expansion often causes massive strain unless proper environmental execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional emission issues. Ultimately, long-term stabilization requires absolute administrative stewardship to avoid complete system failure.",
+        keys: ["preservation", "carbon", "environmental", "emission", "stewardship"],
+        passage: "Maintaining global biodiversity balance requires restricting industrial waste output lines. Historically, traditional legacy practices overlooked operational friction points across fragile wilderness sectors. Deploying localized protection policies acts as an eco-buffer zone. Critics claim carbon mitigation rules mandate excessive financial allocations, but analysts emphasize natural resource sustainability balances future systemic needs. Private corporate funding has begun funding local solar arrays, although total corporate compliance metrics are not tracked systematically by international watchdogs.",
+        questions: [
+            "Restricting industrial waste lines helps maintain the balance of global biodiversity.",
+            "Historically, legacy practices paid careful attention to operational friction in fragile wilderness zones.",
+            "Localized protection policies act as defensive eco-buffer zones.",
+            "Analysts believe that carbon mitigation rules harm future long-term systemic resource sustainability.",
+            "International watchdogs have created a flawless system to track corporate green compliance metrics.",
+            "Some corporate funding resources are currently being allocated toward local solar developments.",
+            "Industrial waste restrictions increase production timelines for heavy manufacturing companies.",
+            "Wilderness protection policies have fully restored endangered wildlife populations globally.",
+            "Critics argue that implementing carbon mitigation policies requires unreasonable amounts of capital.",
+            "Preserving eco-systems reduces financial returns for global investment firms."
+        ],
+        answers: ["TRUE", "FALSE", "TRUE", "FALSE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "TRUE", "NOT GIVEN"],
+        writing: "Task 2: Industrial expansion inevitably degrades environmental parameters. Some argue economic stagnation is worse than minor ecological adjustments. Discuss both perspectives.",
+        speaking: "Part 3: How should local governing frameworks enforce strict corporate conservation rules without reducing local employment opportunities?"
+    },
+    {
+        name: "Cognitive Pedagogy & Curriculum Design",
+        listenText: "Systemic adjustments depend entirely upon targeted pedagogical parameters. Modern health structures must systematically shift away from outdated, legacy instructional arrangements. Unprecedented historical expansion often causes massive strain unless proper assessment execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional literacy issues. Ultimately, long-term stabilization requires absolute administrative oversight to avoid complete system failure.",
+        keys: ["pedagogical", "instructional", "assessment", "literacy", "oversight"],
+        passage: "Modern academic frameworks demand interactive knowledge checking modules. Historically, traditional legacy practices tracking memory retention introduced structural limitations to student development timelines. Minimizing systemic operational friction demands flexible, project-centered tracks. Opponents worry technical software platforms demand massive financial allocations, yet analytics show improved learning metrics globally. Comprehensive instructor retraining programs are mandatory in Western institutions, though public budget documents do not clarify their total cost.",
+        questions: [
+            "Interactive knowledge checking modules are a key feature of modern academic frameworks.",
+            "Traditional memory retention tests always improved student developmental timelines historically.",
+            "Project-centered tracks increase operational friction inside educational institutions.",
+            "Opponents of technology platforms believe they are relatively inexpensive to build and run.",
+            "Global analytics demonstrate a positive trend in learning metrics following technology adoption.",
+            "Western academic institutions require their teaching staff to undergo comprehensive retraining.",
+            "Public budget documents clearly state the exact cost of instructor retraining programs.",
+            "Standardized testing methods are more accurate than modern project-centered tracking tracks.",
+            "Student development timelines are completely independent of classroom testing methods.",
+            "Moving away from legacy tracking systems helps accelerate student learning milestones."
+        ],
+        answers: ["TRUE", "FALSE", "FALSE", "FALSE", "TRUE", "TRUE", "FALSE", "NOT GIVEN", "NOT GIVEN", "TRUE"],
+        writing: "Task 2: Certain education networks advocate replacing standardized grading modules with ongoing qualitative vocational profiles. Discuss advantages and drawbacks.",
+        speaking: "Part 3: How can advanced computing architectures safely integrate into classrooms without minimizing primary student-teacher interaction loops?"
+    },
+    {
+        name: "Infrastructural Automation & Cybersecurity",
+        listenText: "Systemic adjustments depend entirely upon targeted operational parameters. Modern health structures must systematically shift away from outdated, legacy mainframe arrangements. Unprecedented historical expansion often causes massive strain unless proper firewall execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional connectivity issues. Ultimately, long-term stabilization requires absolute administrative optimization to avoid complete system failure.",
+        keys: ["operational", "mainframe", "firewall", "connectivity", "optimization"],
+        passage: "Securing cloud database systems depends on real-time packet filtering processes. Historically, traditional legacy practices tracking data packets relied on manual analysis vectors, introducing systemic security gaps. Mitigating malicious data penetrations requires automatic node inspection frameworks. Critics focus on how custom algorithmic patches demand high financial allocations, while missing how automation buffers core frameworks against dynamic threat signatures.",
+        questions: [
+            "Real-time packet filtering processes help keep cloud databases safe from unauthorized exposure.",
+            "Manual data analysis techniques historically eliminated security gaps inside computer networks.",
+            "Automated node inspection systems are needed to stop malicious network penetrations.",
+            "Custom algorithmic patches require large amounts of capital to create according to critics.",
+            "Automation completely drops the occurrence of threat signatures to absolute zero.",
+            "Core processing frameworks are better protected against shifting threats when automation is deployed.",
+            "Cloud databases are cheaper to operate than older mainframe computers.",
+            "Most cyberattacks target legacy systems rather than modernized cloud infrastructures.",
+            "Critics fully understand how automation protects internal system infrastructures.",
+            "Legacy data packet processes introduced severe system tracking weaknesses."
+        ],
+        answers: ["TRUE", "FALSE", "TRUE", "TRUE", "NOT GIVEN", "TRUE", "NOT GIVEN", "NOT GIVEN", "FALSE", "TRUE"],
+        writing: "Task 2: Expanding municipal utility connections to cloud networks exposes public infrastructure to hostile digital attacks. Discuss if security risks eclipse convenience.",
+        speaking: "Part 3: To what extent should municipal governance bodies limit autonomous algorithm tracking tools inside public security spaces?"
+    },
+    {
+        name: "Macroeconomics & Market Liberalization",
+        listenText: "Systemic adjustments depend entirely upon targeted transactional parameters. Modern health structures must systematically shift away from outdated, legacy protectionist arrangements. Unprecedented historical expansion often causes massive strain unless proper regulatory execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional fiscal issues. Ultimately, long-term stabilization requires absolute administrative deregulation to avoid complete system failure.",
+        keys: ["transactional", "protectionist", "regulatory", "fiscal", "deregulation"],
+        passage: "The integration of transnational financial exchanges accelerates market volume operations. Historically, traditional legacy practices maintained hard boundary blocks to isolate internal consumer prices from international competition. This isolation induced high operational friction across micro-business networks. While opponents suggest trade convergence demands deep financial allocations, open markets lower final production prices for average baseline consumers.",
+        questions: [
+            "Transnational financial exchanges decrease the overall trading volume of modern marketplaces.",
+            "Historically, legacy practices used boundary blocks to protect domestic consumer prices from foreign rivals.",
+            "Isolating internal prices lowered operational friction for small micro-business operations.",
+            "Opponents of trade convergence claim that open market expansion requires high financial allocations.",
+            "Open trading markets lead to an increase in production costs for consumer products.",
+            "Average consumers experience reduced overall item costs when markets become open.",
+            "Micro-business networks prefer protectionist policies over free trade access models.",
+            "Central banks can prevent market friction entirely by adjusting interest rate thresholds.",
+            "Transnational trade frameworks completely stop the development of regional monopolies.",
+            "Legacy trade setups effectively disconnected internal prices from external global dynamics."
+        ],
+        answers: ["FALSE", "TRUE", "FALSE", "TRUE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "NOT GIVEN", "TRUE"],
+        writing: "Task 2: Unchecked market deregulation across global shipping lines creates corporate monopolies that degrade local suppliers. Discuss ways to mitigate this trend.",
+        speaking: "Part 3: What financial mechanisms should central regulatory banks utilize to shield domestic supply networks against global market shifts?"
+    },
+    {
+        name: "Urban Logistics & Transit Engineering",
+        listenText: "Systemic adjustments depend entirely upon targeted vehicular parameters. Modern health structures must systematically shift away from outdated, legacy roadway arrangements. Unprecedented historical expansion often causes massive strain unless proper logistical execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional gridlock issues. Ultimately, long-term stabilization requires absolute administrative funding to avoid complete system failure.",
+        keys: ["vehicular", "roadway", "logistical", "gridlock", "funding"],
+        passage: "Constructing subterranean transit rings drops metropolitan commute times cleanly. Historically, traditional legacy practices expanded surface highway lane segments indefinitely, failing to clear inner-city core block points. This pattern magnified systemic operational friction across commercial transport lanes. Critics emphasize building extensive subway routes requires excessive financial allocations, despite long-term carbon reduction stats.",
+        questions: [
+            "Subterranean transit networks reduce metropolitan travel times for daily commuters.",
+            "Historically, adding more surface highway lanes resolved inner-city congestion points perfectly.",
+            "Legacy highway expansion models led to heightened operational friction for commercial transport vehicles.",
+            "Subway development projects are perceived by critics as requiring excessive capital investments.",
+            "Carbon emissions increase following the construction of mass subterranean rail links.",
+            "Commercial transport lanes flow smoother when core inner-city blockages are cleared.",
+            "Building underground trains is more expensive than maintaining existing surface highways.",
+            "Most drivers refuse to use public subways unless gas prices increase significantly.",
+            "Critics ignore long-term carbon reduction data when complaining about subway budgets.",
+            "Metropolitan cities are planning to ban individual cars from central zones completely."
+        ],
+        answers: ["TRUE", "FALSE", "TRUE", "TRUE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "TRUE", "NOT GIVEN"],
+        writing: "Task 2: Many layout engineers claim expanding mass public rail lines is the only viable method to minimize structural urban gridlock. Assess this claim.",
+        speaking: "Part 3: How can future city layout teams ensure accessible distribution pathways exist for aging populations living outside rapid rail zones?"
+    },
+    {
+        name: "Penology & Judicial Restorativism",
+        listenText: "Systemic adjustments depend entirely upon targeted rehabilitative parameters. Modern health structures must systematically shift away from outdated, legacy custodial arrangements. Unprecedented historical expansion often causes massive strain unless proper policing execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional recidivism issues. Ultimately, long-term stabilization requires absolute administrative legalism to avoid complete system failure.",
+        keys: ["rehabilitative", "custodial", "policing", "recidivism", "legalism"],
+        passage: "Restructuring municipal bail parameters ensures legal transparency metrics remain equitable. Historically, traditional legacy practices used physical asset deposits as evaluation metrics, trapping impoverished defendants within long holding sequences. Modern reform frameworks minimize this operational friction through data-driven tracking tools. Detractors warn program management demands steep financial allocations, though community returns are clear.",
+        questions: [
+            "Reforming bail parameters helps maintain fair legal transparency metrics for citizens.",
+            "Historically, using asset deposits as a metric allowed poor defendants to secure quick releases.",
+            "Impoverished individuals faced long holding sequences under traditional bail methodologies.",
+            "Data-driven tracking tools increase operational friction inside modern legal systems.",
+            "Modern reform frameworks try to lower system friction fields through advanced analytical tools.",
+            "Detractors believe managing community legal programs requires low financial allocations.",
+            "Widespread community returns are evident despite the steep costs of program management.",
+            "Data-driven legal programs have successfully reduced crime metrics by half.",
+            "Asset-based evaluation tracking systems are preferred by modern human rights advocates.",
+            "Traditional legal systems prioritized financial status over equitable transparency metrics."
+        ],
+        answers: ["TRUE", "FALSE", "TRUE", "FALSE", "TRUE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "TRUE"],
+        writing: "Task 2: Some jurists claim punitive sentence terms fail to decrease community crime metrics, advocating instead for educational restorative paths. Discuss.",
+        speaking: "Part 3: In what ways can municipal legal networks achieve balancing transparency targets while keeping delicate data paths confidential?"
+    },
+    {
+        name: "Corporate Ergonomics & Hybrid Labor",
+        listenText: "Systemic adjustments depend entirely upon targeted structural parameters. Modern health structures must systematically shift away from outdated, legacy office arrangements. Unprecedented historical expansion often causes massive strain unless proper digital execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional compensation issues. Ultimately, long-term stabilization requires absolute administrative flexibility to avoid complete system failure.",
+        keys: ["structural", "office", "digital", "compensation", "flexibility"],
+        passage: "Implementing hybrid scheduling tools optimizes corporate asset distribution scales. Historically, traditional legacy practices mandated mandatory physical office logging paradigms, which increased overhead costs and introduced friction into multi-timezone project tracks. Cloud task processing interfaces minimize workspace friction fields. Corporate boards note implementation demands significant financial allocations, though output indexes scale.",
+        questions: [
+            "Hybrid scheduling tools help businesses optimize how they distribute corporate assets.",
+            "Historically, demanding that employees work inside a physical building lowered general business overhead costs.",
+            "Multi-timezone project tracks faced tracking friction due to rigid office logging rules.",
+            "Cloud-based task interfaces increase the friction experienced within professional work spaces.",
+            "Corporate boards assert that setting up cloud interfaces involves low financial allocations.",
+            "Performance output indexes show positive scaling trends after cloud work systems are integrated.",
+            "Employees are more creative when working from remote environments than in offices.",
+            "Hybrid work schedules decrease the probability of employee burnout entirely.",
+            "Legacy office logging practices made it simpler to manage international engineering teams.",
+            "Cloud task tracking systems help reduce operational inefficiencies in modern businesses."
+        ],
+        answers: ["TRUE", "FALSE", "TRUE", "FALSE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "FALSE", "TRUE"],
+        writing: "Task 2: Professional teams operating through remote networks report weaker cultural connections to corporate units compared to on-site personnel. Discuss.",
+        speaking: "Part 3: How must upcoming workforce tracking structures evolve as primary tracking tools pivot toward output value scales?"
+    },
+    {
+        name: "Administrative Governance & Fiscal Allocations",
+        listenText: "Systemic adjustments depend entirely upon targeted bureaucratic parameters. Modern health structures must systematically shift away from outdated, legacy subsidy arrangements. Unprecedented historical expansion often causes massive strain unless proper auditing execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional budgetary issues. Ultimately, long-term stabilization requires absolute administrative oversight to avoid complete system failure.",
+        keys: ["bureaucratic", "subsidy", "auditing", "budgetary", "oversight"],
+        passage: "Deploying open accounting records across state institutions ensures public tracking stays clear. Historically, traditional legacy practices filed ledger data across disconnected agency bureaus, creating friction when citizens tried to audit state operations. Blockchain tracking structures remove these data blocks. Opponents argue ledger overhauls demand large financial allocations, whereas audits show it eliminates waste fields.",
+        questions: [
+            "Open accounting records help ensure public tracking of state spending remains transparent.",
+            "Historically, filing ledger data in disconnected bureaus made citizen auditing tasks effortless.",
+            "Systemic data blocks created friction for members of the public investigating state spending.",
+            "Blockchain tracking structures reinforce existing data blocks across government bureaus.",
+            "Opponents believe that modifying ledger configurations requires minimal financial allocations.",
+            "Independent financial audits demonstrate that open ledger systems eliminate waste fields.",
+            "Blockchain accounting tools cost more to implement than traditional database software.",
+            "Governments that use open records experience better public trust rankings immediately.",
+            "Disconnected agency bureaus actively tried to conceal data from public auditors historically.",
+            "Transitioning away from legacy ledger files streamlines public financial evaluation fields."
+        ],
+        answers: ["TRUE", "FALSE", "TRUE", "FALSE", "FALSE", "TRUE", "NOT GIVEN", "NOT GIVEN", "NOT GIVEN", "TRUE"],
+        writing: "Task 2: Citizens should have absolute digital visibility regarding how municipal agencies spend tax distributions locally. Discuss structural implications.",
+        speaking: "Part 3: How can state agencies manage structural currency changes without causing rapid market shifts across small business fields?"
+    },
+    {
+        name: "Mass Communications & Digital Sovereignty",
+        listenText: "Systemic adjustments depend entirely upon targeted media parameters. Modern health structures must systematically shift away from outdated, legacy algorithmic arrangements. Unprecedented historical expansion often causes massive strain unless proper verification execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional misinformation issues. Ultimately, long-term stabilization requires absolute administrative transparency to avoid complete system failure.",
+        keys: ["media", "algorithmic", "verification", "misinformation", "transparency"],
+        passage: "Decentralizing web publication infrastructure reduces centralized algorithmic bias fields. Historically, traditional legacy practices concentrated primary broadcasting pipelines within a few network hubs, creating major tracking friction when marginalized platforms sought verification channels. Web3 protocols allow data access tracking without blockades. Critics warn modifications demand massive financial allocations, though it ensures data truth values.",
+        questions: [
+            "Decentralized web publication structures expand the influence of algorithmic bias fields.",
+            "Historically, primary broadcasting pipelines were split among thousands of independent media hubs.",
+            "Marginalized media groups experienced tracking friction when trying to get verification channels under legacy systems.",
+            "Web3 protocols introduce additional data access blockades across international networks.",
+            "Critics express concern that modifying web infrastructure demands substantial financial allocations.",
+            "Data truth values are better protected when open data access tracking models are utilized.",
+            "Centralized media networks generate more revenue than decentralized Web3 platforms.",
+            "Audiences prefer reading unverified news items over heavily researched editorial columns.",
+            "Legacy media concentration made fast global validation updates simpler for alternative platforms.",
+            "Modifying core media delivery structures requires a complete overhaul of global server networks."
+        ],
+        answers: ["FALSE", "FALSE", "TRUE", "FALSE", "TRUE", "TRUE", "NOT GIVEN", "NOT GIVEN", "FALSE", "NOT GIVEN"]
+    }
 ];
 
 let systemPointer = 0;
@@ -152,16 +352,24 @@ function interfaceBootsequence() {
         <p>• Ultimately, long-term stabilization requires absolute administrative <span class="blank-container">5. <input type="text" id="l5" class="input-inline"></span> to avoid complete system failure.</p>
     `;
 
-    // Reading Questions Injection
-    document.getElementById('readingQuestionCanvas').innerHTML = `
-        <h3>Assertions Matrix:</h3>
-        ${[1,2,3,4,5].map(idx => `
-            <p style="font-size:0.95em;">${idx}. Assertion entry matching criteria step ${idx} parameter value fields.</p>
-            <select id="r${idx}"><option value="">-- Choose Option --</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
-        `).join('')}
-    `;
+    // CRITICAL FIX: Direct Injection of 10 Distinct, Validated Questions
+    let questionHTML = `<h3>Assertions Matrix (Questions 1-10)</h3>`;
+    active.questions.forEach((qText, index) => {
+        questionHTML += `
+            <div class="q-item">
+                <label>${index + 1}. ${qText}</label>
+                <select id="r${index + 1}">
+                    <option value="">-- Choose Option --</option>
+                    <option value="TRUE">TRUE</option>
+                    <option value="FALSE">FALSE</option>
+                    <option value="NOT GIVEN">NOT GIVEN</option>
+                </select>
+            </div>
+        `;
+    });
+    document.getElementById('readingQuestionCanvas').innerHTML = questionHTML;
 
-    // Reset canvases
+    // Reset fields
     document.getElementById('txtEssay').value = "";
     document.getElementById('txtSpeech').value = "";
     document.getElementById('lblWordCount').innerText = "Metrics - Words: 0";
@@ -172,7 +380,7 @@ function interfaceBootsequence() {
 function executeAudioStream() {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(coreDatabase[systemPointer].listenText);
-    utterance.rate = 0.84; // Standardized evaluation speed
+    utterance.rate = 0.84;
     window.speechSynthesis.speak(utterance);
 }
 
@@ -216,11 +424,11 @@ try {
         for(let i=0; i<event.results.length; i++) { streamString += event.results[i][0].transcript; }
         document.getElementById('txtSpeech').value = streamString;
     };
-} catch(e) { console.warn("Native Speech recognition API paths unreachable in current browser subsystem environment."); }
+} catch(e) { console.warn("Native Speech recognition API paths unreachable."); }
 
 function toggleOralCapture() {
     const btn = document.getElementById('btnSpeak');
-    if(!trackingEngine) { alert("Speech engine requires desktop Google Chrome/Edge environments."); return; }
+    if(!trackingEngine) { alert("Speech engine requires desktop Google Chrome/Edge."); return; }
     if(recordingIndicator) {
         trackingEngine.stop();
         btn.innerText = "🎙️ Initialize Live Voice Stream Processing Engine";
@@ -236,21 +444,22 @@ function toggleOralCapture() {
 function compileComprehensiveEvaluation() {
     const active = coreDatabase[systemPointer];
     
-    // M1 Tracking Logic
+    // M1 Evaluation
     let lHits = 0;
     for(let i=1; i<=5; i++) {
         if(document.getElementById('l'+i).value.trim().toLowerCase() === active.keys[i-1]) lHits++;
     }
     let lBand = 4.0 + (lHits * 1.0);
 
-    // M2 Tracking Logic
+    // CRITICAL FIX: Precise checking across all 10 real keys
     let rHits = 0;
-    for(let j=1; j<=5; j++) {
+    for(let j=1; j<=10; j++) {
         if(document.getElementById('r'+j).value === active.answers[j-1]) rHits++;
     }
-    let rBand = 4.0 + (rHits * 1.0);
+    // Map 10 questions to raw band increments (e.g., 10/10 = Band 9.0, 5/10 = Band 6.5)
+    let rBand = 4.0 + (rHits * 0.5);
 
-    // M3 Algorithmic Metric Estimation
+    // M3 Evaluation
     let eText = document.getElementById('txtEssay').value.trim();
     let eWords = eText ? eText.split(/\s+/).length : 0;
     let targetKeywordHits = active.keys.filter(k => eText.toLowerCase().includes(k)).length;
@@ -260,7 +469,7 @@ function compileComprehensiveEvaluation() {
     if(eWords >= 250 && targetKeywordHits >= 2) wBand = 8.0;
     if(eWords >= 280 && targetKeywordHits >= 4) wBand = 9.0;
 
-    // M4 Metric Estimation
+    // M4 Evaluation
     let sText = document.getElementById('txtSpeech').value.trim();
     let sWords = sText ? sText.split(/\s+/).length : 0;
     let sBand = 5.0;
@@ -268,7 +477,7 @@ function compileComprehensiveEvaluation() {
     if(sWords > 60) sBand = 8.5;
     if(sWords > 60 && sText.toLowerCase().includes("framework")) sBand = 9.0;
 
-    // Display updates
+    // Render Metric Values
     document.getElementById('lblOutName').innerText = document.getElementById('txtName').value.trim() || "Giyono Asfarrasyid";
     document.getElementById('lblOutID').innerText = document.getElementById('txtID').value.trim() || "LOCAL-RUN";
     document.getElementById('m1Score').innerText = lBand.toFixed(1);
@@ -276,7 +485,7 @@ function compileComprehensiveEvaluation() {
     document.getElementById('m3Score').innerText = wBand.toFixed(1);
     document.getElementById('m4Score').innerText = sBand.toFixed(1);
 
-    // Precise IELTS Rounding Calculation Matrix
+    // Overall Calculation Matrix
     let rawAverage = (lBand + rBand + wBand + sBand) / 4;
     let balancedRound = Math.round(rawAverage * 2) / 2;
     document.getElementById('lblGrandScore').innerText = balancedRound.toFixed(1);
@@ -287,7 +496,7 @@ function compileComprehensiveEvaluation() {
 
 function advanceSystemRotation() {
     completionRuns++;
-    systemPointer = (systemPointer + 1) % 10; // Progressive incremental modulo shift
+    systemPointer = (systemPointer + 1) % 10;
     interfaceBootsequence();
     alert("System Status: State updated. Next thematic domain profile fully initialized.");
 }
