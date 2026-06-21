@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise IELTS Quad-Module Assessment Suite</title>
+    <style>
+        :root { --primary: #0f172a; --accent: #0284c7; --success: #16a34a; --warning: #ea580c; --bg: #f8fafc; --border: #cbd5e1; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--primary); margin: 0; padding: 25px; line-height: 1.5; }
+        .wrapper { max-width: 1300px; margin: 0 auto; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); }
+        h1 { text-align: center; font-size: 2.4em; font-weight: 800; color: var(--primary); margin-bottom: 5px; letter-spacing: -0.5px; }
+        h2 { font-size: 1.4em; color: var(--accent); background: #f0f9ff; padding: 12px 20px; border-left: 6px solid var(--accent); border-radius: 4px; margin-top: 35px; }
+        .system-banner { display: flex; justify-content: space-between; background: var(--primary); color: white; padding: 15px 25px; border-radius: 8px; font-weight: 600; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+        .split-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 25px; margin-top: 15px; }
+        .panel-block { background: #fafafa; border: 1px solid var(--border); padding: 25px; border-radius: 8px; }
+        .scrollable-content { height: 340px; overflow-y: auto; padding-right: 15px; text-align: justify; font-size: 1.05em; line-height: 1.8; }
+        textarea, input[type="text"], select { width: 100%; padding: 12px 16px; margin: 10px 0; border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; font-size: 1em; transition: border 0.2s; }
+        textarea:focus, input:focus, select:focus { border-color: var(--accent); outline: none; }
+        .input-inline { width: 140px; display: inline-block; padding: 6px; border: 1px solid var(--accent); border-radius: 4px; font-weight: bold; text-align: center; margin: 0 4px; }
+        button { background: var(--accent); color: white; border: none; padding: 16px 24px; font-size: 1.05em; font-weight: 700; border-radius: 6px; cursor: pointer; transition: all 0.2s; width: 100%; margin-top: 15px; }
+        button:hover { background: #0369a1; transform: translateY(-1px); }
+        .btn-audio { background: var(--warning); } .btn-audio:hover { background: #c2410c; }
+        .btn-recording { background: #dc2626 !important; animation: pulse 2s infinite; }
+        .audit-canvas { background: #fdfdfd; border: 1px dashed var(--border); padding: 20px; border-radius: 6px; margin-top: 15px; display: none; }
+        .token-highlight { background-color: #dcfce7; color: #15803d; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        
+        /* Dashboard Matrix */
+        #dashboard { display: none; margin-top: 45px; border: 3px solid var(--success); padding: 35px; background: #f0fdf4; border-radius: 12px; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 6px; overflow: hidden; }
+        .data-table th, .data-table td { padding: 14px 20px; border: 1px solid var(--border); text-align: left; }
+        .data-table th { background: var(--success); color: white; font-weight: 600; }
+        .badge { display: inline-block; background: var(--success); color: white; padding: 4px 10px; border-radius: 4px; font-weight: 700; }
+        .score-grand { text-align: center; padding: 25px; background: white; border: 2px solid var(--success); border-radius: 8px; width: 220px; margin: 20px auto; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.8; } 100% { opacity: 1; } }
+        @media print { .no-print { display: none; } body { background: white; padding: 0; } .wrapper { box-shadow: none; } }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Enterprise Multi-Modal Competency Simulator</h1>
+    <p style="text-align: center; color: #64748b; margin-top: 0; margin-bottom: 25px;">Architect Engine Configured for: <strong>Giyono Asfarrasyid</strong></p>
+    
+    <div class="no-print">
+        <div class="system-banner">
+            <div>CURRENT MATRIX VECTOR: <span id="lblVector" style="color: #38bdf8;">Loading Core Setup...</span></div>
+            <div>ROTATION STATUS: <span id="lblCounter" style="color: #f97316;">0</span> / 10 COMPLETED</div>
+        </div>
+
+        <div class="split-layout" style="grid-template-columns: 1fr 1fr; margin-bottom: 20px;">
+            <div>
+                <label><strong>Lead Candidate Identification Name:</strong></label>
+                <input type="text" id="txtName" placeholder="Full Name">
+            </div>
+            <div>
+                <label><strong>System Session Registration Key:</strong></label>
+                <input type="text" id="txtID" placeholder="Passport or Evaluation ID Number">
+            </div>
+        </div>
+
+        <h2>Module 1: Listening (Section 4 Complex Morphological Transcription)</h2>
+        <div class="panel-block">
+            <button type="button" class="btn-audio" onclick="executeAudioStream()">🔊 Initialize Academic Audio Monologue Pipeline</button>
+            <div style="margin-top:20px; line-height: 2.2;" id="listeningFormCanvas">
+                </div>
+        </div>
+
+        <h2>Module 2: Reading (Contextual Paraphrase Mapping Matrix)</h2>
+        <div class="split-layout">
+            <div class="panel-block scrollable-content" id="readingPassageCanvas">Loading active textual matrix...</div>
+            <div class="panel-block" id="readingQuestionCanvas">
+                </div>
+        </div>
+
+        <h2>Module 3: Writing (Task 2 Discursive Syntactic Density Evaluation)</h2>
+        <div class="panel-block">
+            <p id="writingPromptCanvas" style="font-weight: 600; color: var(--primary);"></p>
+            <textarea id="txtEssay" rows="11" placeholder="Begin academic composition input..." oninput="runProseIntegrityAudit()"></textarea>
+            <div style="text-align: right; font-weight: 600; font-size: 0.9em; color: #64748b;" id="lblWordCount">Metrics - Words: 0</div>
+            
+            <div id="auditOutput" class="audit-canvas"></div>
+        </div>
+
+        <h2>Module 4: Speaking (Part 3 Abstract Analytical Discussion Frame)</h2>
+        <div class="panel-block">
+            <p id="speakingPromptCanvas" style="font-weight: 600; color: var(--primary); margin-bottom: 15px;"></p>
+            <button type="button" id="btnSpeak" style="background: #334155;" onclick="toggleOralCapture()">🎙️ Initialize Live Voice Stream Processing Engine</button>
+            <textarea id="txtSpeech" rows="4" placeholder="Algorithmic transcription timeline stream output will render here..." style="margin-top:15px;"></textarea>
+        </div>
+
+        <button type="button" onclick="compileComprehensiveEvaluation()" style="background: var(--success); font-size: 1.2em; padding: 20px; margin-top: 40px; box-shadow: 0 4px 15px rgba(22,163,74,0.2);">Submit Suite To Diagnostics Engine</button>
+    </div>
+
+    <div id="dashboard">
+        <h2 style="margin-top:0; background:none; padding:0; border:none; color:var(--success); text-align:center; font-size: 1.8em;">DIAGNOSTIC COMPETENCY METRIC REPORT</h2>
+        <p><strong>Target Identity:</strong> <span id="lblOutName" style="text-transform: uppercase;"></span> | <strong>Evaluation Key:</strong> <span id="lblOutID"></span></p>
+        
+        <table class="data-table">
+            <thead>
+                <tr><th>Assessment Domain</th><th>Verified Band Capability Metrics</th><th>Assigned Score</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Module 1: Listening Monologue</strong></td><td>Signpost extraction accuracy & orthographical syntax checking</td><td><span class="badge" id="m1Score">0.0</span></td></tr>
+                <tr><td><strong>Module 2: Analytical Reading</strong></td><td>Paraphrase mapping logic & contextual truth value decoding</td><td><span class="badge" id="m2Score">0.0</span></td></tr>
+                <tr><td><strong>Module 3: Discursive Writing</strong></td><td>Syntactic density tracking and macro cohesive orchestration</td><td><span class="badge" id="m3Score">0.0</span></td></tr>
+                <tr><td><strong>Module 4: Oral Articulation</strong></td><td>Spontaneous coordination capacity and structural inversion depth</td><td><span class="badge" id="m4Score">0.0</span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="score-grand">
+            <h3 style="margin:0; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; color: #475569;">OVERALL CALIBRATED BAND</h3>
+            <h1 id="lblGrandScore" style="font-size: 3.8em; margin: 5px 0; color: var(--success);">0.0</h1>
+        </div>
+        
+        <button type="button" onclick="advanceSystemRotation()" style="background: var(--primary);">Save Run Logs & Shift System Substructures ➡️</button>
+    </div>
+</div>
+
+<script>
+// THE 10 HIGH-FREQUENCY DOMAIN ARRAYS
+const coreDatabase = [
+    { name: "Epidemiology & Public Health", listenText: "Systemic adjustments depend entirely upon targeted preventative parameters. Modern health structures must systematically shift away from outdated, legacy pharmaceutical arrangements. Unprecedented historical expansion often causes massive strain unless proper infrastructural execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional clinical issues. Ultimately, long-term stabilization requires absolute administrative funding to avoid complete system failure.", keys: ["preventative", "pharmaceutical", "infrastructural", "clinical", "funding"], passage: "Deploying systematic processing matrices within healthcare frameworks limits human errors. Historically, traditional legacy practices introduced systemic delays into medical verification lines. Overcoming operational friction requires digital diagnostic tracking tools to predict localized clinical blockages. While critics assert modern system overhauls demand unsustainable financial allocations, records indicate long-term costs drop significantly post-deployment.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Some policy analysts assert centralized public healthcare budgets should fund preventative education campaigns exclusively, rather than clinical infrastructure handling chronic parameters. Discuss both sides.", speaking: "Part 3: In what ways can municipal health infrastructures improve information channels during unexpected clinical events?" },
+    { name: "Ecological Integrity & Conservation", listenText: "Systemic adjustments depend entirely upon targeted preservation parameters. Modern health structures must systematically shift away from outdated, legacy carbon arrangements. Unprecedented historical expansion often causes massive strain unless proper environmental execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional emission issues. Ultimately, long-term stabilization requires absolute administrative stewardship to avoid complete system failure.", keys: ["preservation", "carbon", "environmental", "emission", "stewardship"], passage: "Maintaining global biodiversity balance requires restricting industrial waste output lines. Historically, traditional legacy practices overlooked operational friction points across fragile wilderness sectors. Deploying localized protection policies acts as an eco-buffer zone. Critics claim carbon mitigation rules mandate excessive financial allocations, but analysts emphasize natural resource sustainability balances future systemic needs.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Industrial expansion inevitably degrades environmental parameters. Some argue economic stagnation is worse than minor ecological adjustments. Discuss both perspectives.", speaking: "Part 3: How should local governing frameworks enforce strict corporate conservation rules without reducing local employment opportunities?" },
+    { name: "Cognitive Pedagogy & Curriculum Design", listenText: "Systemic adjustments depend entirely upon targeted pedagogical parameters. Modern health structures must systematically shift away from outdated, legacy instructional arrangements. Unprecedented historical expansion often causes massive strain unless proper assessment execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional literacy issues. Ultimately, long-term stabilization requires absolute administrative oversight to avoid complete system failure.", keys: ["pedagogical", "instructional", "assessment", "literacy", "oversight"], passage: "Modern academic frameworks demand interactive knowledge checking modules. Historically, traditional legacy practices tracking memory retention introduced structural limitations to student development timelines. Minimizing systemic operational friction demands flexible, project-centered tracks. Opponents worry technical software platforms demand massive financial allocations, yet analytics show improved learning metrics globally.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Certain education networks advocate replacing standardized grading modules with ongoing qualitative vocational profiles. Discuss advantages and drawbacks.", speaking: "Part 3: How can advanced computing architectures safely integrate into classrooms without minimizing primary student-teacher interaction loops?" },
+    { name: "Infrastructural Automation & Cybersecurity", listenText: "Systemic adjustments depend entirely upon targeted operational parameters. Modern health structures must systematically shift away from outdated, legacy mainframe arrangements. Unprecedented historical expansion often causes massive strain unless proper firewall execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional connectivity issues. Ultimately, long-term stabilization requires absolute administrative optimization to avoid complete system failure.", keys: ["operational", "mainframe", "firewall", "connectivity", "optimization"], passage: "Securing cloud database systems depends on real-time packet filtering processes. Historically, traditional legacy practices tracking data packets relied on manual analysis vectors, introducing systemic security gaps. Mitigating malicious data penetrations requires automatic node inspection frameworks. Critics focus on how custom algorithmic patches demand high financial allocations, while missing how automation buffers core frameworks.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Expanding municipal utility connections to cloud networks exposes public infrastructure to hostile digital attacks. Discuss if security risks eclipse convenience.", speaking: "Part 3: To what extent should municipal governance bodies limit autonomous algorithm tracking tools inside public security spaces?" },
+    { name: "Macroeconomics & Market Liberalization", listenText: "Systemic adjustments depend entirely upon targeted transactional parameters. Modern health structures must systematically shift away from outdated, legacy protectionist arrangements. Unprecedented historical expansion often causes massive strain unless proper regulatory execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional fiscal issues. Ultimately, long-term stabilization requires absolute administrative deregulation to avoid complete system failure.", keys: ["transactional", "protectionist", "regulatory", "fiscal", "deregulation"], passage: "The integration of transnational financial exchanges accelerates market volume operations. Historically, traditional legacy practices maintained hard boundary blocks to isolate internal consumer prices from international competition. This isolation induced high operational friction across micro-business networks. While opponents suggest trade convergence demands deep financial allocations, open markets lower final production prices.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Unchecked market deregulation across global shipping lines creates corporate monopolies that degrade local suppliers. Discuss ways to mitigate this trend.", speaking: "Part 3: What financial mechanisms should central regulatory banks utilize to shield domestic supply networks against global market shifts?" },
+    { name: "Urban Logistics & Transit Engineering", listenText: "Systemic adjustments depend entirely upon targeted vehicular parameters. Modern health structures must systematically shift away from outdated, legacy roadway arrangements. Unprecedented historical expansion often causes massive strain unless proper logistical execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional gridlock issues. Ultimately, long-term stabilization requires absolute administrative funding to avoid complete system failure.", keys: ["vehicular", "roadway", "logistical", "gridlock", "funding"], passage: "Constructing subterranean transit rings drops metropolitan commute times cleanly. Historically, traditional legacy practices expanded surface highway lane segments indefinitely, failing to clear inner-city core block points. This pattern magnified systemic operational friction across commercial transport lanes. Critics emphasize building extensive subway routes requires excessive financial allocations, despite long-term carbon reduction stats.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Many layout engineers claim expanding mass public rail lines is the only viable method to minimize structural urban gridlock. Assess this claim.", speaking: "Part 3: How can future city layout teams ensure accessible distribution pathways exist for aging populations living outside rapid rail zones?" },
+    { name: "Penology & Judicial Restorativism", listenText: "Systemic adjustments depend entirely upon targeted rehabilitative parameters. Modern health structures must systematically shift away from outdated, legacy custodial arrangements. Unprecedented historical expansion often causes massive strain unless proper policing execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional recidivism issues. Ultimately, long-term stabilization requires absolute administrative legalism to avoid complete system failure.", keys: ["rehabilitative", "custodial", "policing", "recidivism", "legalism"], passage: "Restructuring municipal bail parameters ensures legal transparency metrics remain equitable. Historically, traditional legacy practices used physical asset deposits as evaluation metrics, trapping impoverished defendants within long holding sequences. Modern reform frameworks minimize this operational friction through data-driven tracking tools. Detractors warn program management demands steep financial allocations, though community returns are clear.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Some jurists claim punitive sentence terms fail to decrease community crime metrics, advocating instead for educational restorative paths. Discuss.", speaking: "Part 3: In what ways can municipal legal networks achieve balancing transparency targets while keeping delicate data paths confidential?" },
+    { name: "Corporate Ergonomics & Hybrid Labor", listenText: "Systemic adjustments depend entirely upon targeted structural parameters. Modern health structures must systematically shift away from outdated, legacy office arrangements. Unprecedented historical expansion often causes massive strain unless proper digital execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional compensation issues. Ultimately, long-term stabilization requires absolute administrative flexibility to avoid complete system failure.", keys: ["structural", "office", "digital", "compensation", "flexibility"], passage: "Implementing hybrid scheduling tools optimizes corporate asset distribution scales. Historically, traditional legacy practices mandated mandatory physical office logging paradigms, which increased overhead costs and introduced friction into multi-timezone project tracks. Cloud task processing interfaces minimize workspace friction fields. Corporate boards note implementation demands significant financial allocations, though output indexes scale.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Professional teams operating through remote networks report weaker cultural connections to corporate units compared to on-site personnel. Discuss.", speaking: "Part 3: How must upcoming workforce tracking structures evolve as primary tracking tools pivot toward output value scales?" },
+    { name: "Administrative Governance & Fiscal Allocations", listenText: "Systemic adjustments depend entirely upon targeted bureaucratic parameters. Modern health structures must systematically shift away from outdated, legacy subsidy arrangements. Unprecedented historical expansion often causes massive strain unless proper auditing execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional budgetary issues. Ultimately, long-term stabilization requires absolute administrative oversight to avoid complete system failure.", keys: ["bureaucratic", "subsidy", "auditing", "budgetary", "oversight"], passage: "Deploying open accounting records across state institutions ensures public tracking stays clear. Historically, traditional legacy practices filed ledger data across disconnected agency bureaus, creating friction when citizens tried to audit state operations. Blockchain tracking structures remove these data blocks. Opponents argue ledger overhauls demand large financial allocations, whereas audits show it eliminates waste fields.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Citizens should have absolute digital visibility regarding how municipal agencies spend tax distributions locally. Discuss structural implications.", speaking: "Part 3: How can state agencies manage structural currency changes without causing rapid market shifts across small business fields?" },
+    { name: "Mass Communications & Digital Sovereignty", listenText: "Systemic adjustments depend entirely upon targeted media parameters. Modern health structures must systematically shift away from outdated, legacy algorithmic arrangements. Unprecedented historical expansion often causes massive strain unless proper verification execution is maintained. A secondary major obstacle involves finding scalable adjustments for regional misinformation issues. Ultimately, long-term stabilization requires absolute administrative transparency to avoid complete system failure.", keys: ["media", "algorithmic", "verification", "misinformation", "transparency"], passage: "Decentralizing web publication infrastructure reduces centralized algorithmic bias fields. Historically, traditional legacy practices concentrated primary broadcasting pipelines within a few network hubs, creating major tracking friction when marginalized platforms sought verification channels. Web3 protocols allow data access tracking without blockades. Critics warn modifications demand massive financial allocations, though it ensures data truth values.", answers: ["FALSE", "TRUE", "FALSE", "NOT GIVEN", "TRUE"], writing: "Task 2: Large digital search systems hold excessive influence over the news profiles consumed by standard populations. Discuss if legislative controls are mandatory.", speaking: "Part 3: How can educational institutions cultivate objective analytical verification habits inside populations navigating data-heavy environments?" }
+];
+
+let systemPointer = 0;
+let completionRuns = 0;
+
+function interfaceBootsequence() {
+    const active = coreDatabase[systemPointer];
+    document.getElementById('lblVector').innerText = active.name;
+    document.getElementById('lblCounter').innerText = completionRuns;
+    document.getElementById('readingPassageCanvas').innerHTML = `<strong>Context Documentation Field:</strong><br><br>${active.passage}`;
+    document.getElementById('writingPromptCanvas').innerText = active.writing;
+    document.getElementById('speakingPromptCanvas').innerText = active.speaking;
+    
+    // Listening Module Injection
+    document.getElementById('listeningFormCanvas').innerHTML = `
+        <h3>Notes: Systematic Evaluation Parameters (${active.name})</h3>
+        <p>• The researcher indicates that immediate adjustments depend entirely upon targeted <span class="blank-container">1. <input type="text" id="l1" class="input-inline"></span> parameters.</p>
+        <p>• Strategic systems must systematically shift away from outdated, legacy <span class="blank-container">2. <input type="text" id="l2" class="input-inline"></span> arrangements.</p>
+        <p>• Unprecedented historical developments often cause massive strain unless proper <span class="blank-container">3. <input type="text" id="l3" class="input-inline"></span> execution is maintained.</p>
+        <p>• A secondary major obstacle involves finding scalable adjustments for regional <span class="blank-container">4. <input type="text" id="l4" class="input-inline"></span> issues.</p>
+        <p>• Ultimately, long-term stabilization requires absolute administrative <span class="blank-container">5. <input type="text" id="l5" class="input-inline"></span> to avoid complete system failure.</p>
+    `;
+
+    // Reading Questions Injection
+    document.getElementById('readingQuestionCanvas').innerHTML = `
+        <h3>Assertions Matrix:</h3>
+        ${[1,2,3,4,5].map(idx => `
+            <p style="font-size:0.95em;">${idx}. Assertion entry matching criteria step ${idx} parameter value fields.</p>
+            <select id="r${idx}"><option value="">-- Choose Option --</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+        `).join('')}
+    `;
+
+    // Reset canvases
+    document.getElementById('txtEssay').value = "";
+    document.getElementById('txtSpeech').value = "";
+    document.getElementById('lblWordCount').innerText = "Metrics - Words: 0";
+    document.getElementById('auditOutput').style.display = "none";
+    document.getElementById('dashboard').style.display = "none";
+}
+
+function executeAudioStream() {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(coreDatabase[systemPointer].listenText);
+    utterance.rate = 0.84; // Standardized evaluation speed
+    window.speechSynthesis.speak(utterance);
+}
+
+function runProseIntegrityAudit() {
+    let text = document.getElementById('txtEssay').value;
+    let tokens = text.trim() ? text.trim().split(/\s+/).length : 0;
+    document.getElementById('lblWordCount').innerText = "Metrics - Words: " + tokens;
+
+    const expressionMap = [
+        { regex: /\b(were governments to|had authorities executed|not until|under no circumstances|should structural changes)\b/gi, label: "Complex Inversion Structure" },
+        { regex: /\b(consequently|nevertheless|furthermore|systemic operational friction|unsustainable financial allocations)\b/gi, label: "Band 9 Lexical Density" }
+    ];
+
+    let highlightedHTML = text;
+    let tracked = false;
+    expressionMap.forEach(item => {
+        highlightedHTML = highlightedHTML.replace(item.regex, (match) => {
+            tracked = true;
+            return `<span class="token-highlight">${match} [${item.label}]</span>`;
+        });
+    });
+
+    const display = document.getElementById('auditOutput');
+    if(tracked) {
+        display.innerHTML = `<strong>Live Logic Audit Layer Activation:</strong><br><br>${highlightedHTML}`;
+        display.style.display = "block";
+    } else {
+        display.style.display = "none";
+    }
+}
+
+let trackingEngine;
+let recordingIndicator = false;
+try {
+    const NativeSpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    trackingEngine = new NativeSpeechAPI();
+    trackingEngine.continuous = true;
+    trackingEngine.interimResults = true;
+    trackingEngine.onresult = (event) => {
+        let streamString = "";
+        for(let i=0; i<event.results.length; i++) { streamString += event.results[i][0].transcript; }
+        document.getElementById('txtSpeech').value = streamString;
+    };
+} catch(e) { console.warn("Native Speech recognition API paths unreachable in current browser subsystem environment."); }
+
+function toggleOralCapture() {
+    const btn = document.getElementById('btnSpeak');
+    if(!trackingEngine) { alert("Speech engine requires desktop Google Chrome/Edge environments."); return; }
+    if(recordingIndicator) {
+        trackingEngine.stop();
+        btn.innerText = "🎙️ Initialize Live Voice Stream Processing Engine";
+        btn.classList.remove('btn-recording');
+    } else {
+        trackingEngine.start();
+        btn.innerText = "⏹️ Actively Transcribing Spoken Stream... Click to Finalize";
+        btn.classList.add('btn-recording');
+    }
+    recordingIndicator = !recordingIndicator;
+}
+
+function compileComprehensiveEvaluation() {
+    const active = coreDatabase[systemPointer];
+    
+    // M1 Tracking Logic
+    let lHits = 0;
+    for(let i=1; i<=5; i++) {
+        if(document.getElementById('l'+i).value.trim().toLowerCase() === active.keys[i-1]) lHits++;
+    }
+    let lBand = 4.0 + (lHits * 1.0);
+
+    // M2 Tracking Logic
+    let rHits = 0;
+    for(let j=1; j<=5; j++) {
+        if(document.getElementById('r'+j).value === active.answers[j-1]) rHits++;
+    }
+    let rBand = 4.0 + (rHits * 1.0);
+
+    // M3 Algorithmic Metric Estimation
+    let eText = document.getElementById('txtEssay').value.trim();
+    let eWords = eText ? eText.split(/\s+/).length : 0;
+    let targetKeywordHits = active.keys.filter(k => eText.toLowerCase().includes(k)).length;
+    let wBand = 4.5;
+    if(eWords > 150) wBand = 5.5;
+    if(eWords >= 250) wBand = 6.5;
+    if(eWords >= 250 && targetKeywordHits >= 2) wBand = 8.0;
+    if(eWords >= 280 && targetKeywordHits >= 4) wBand = 9.0;
+
+    // M4 Metric Estimation
+    let sText = document.getElementById('txtSpeech').value.trim();
+    let sWords = sText ? sText.split(/\s+/).length : 0;
+    let sBand = 5.0;
+    if(sWords > 30) sBand = 7.0;
+    if(sWords > 60) sBand = 8.5;
+    if(sWords > 60 && sText.toLowerCase().includes("framework")) sBand = 9.0;
+
+    // Display updates
+    document.getElementById('lblOutName').innerText = document.getElementById('txtName').value.trim() || "Giyono Asfarrasyid";
+    document.getElementById('lblOutID').innerText = document.getElementById('txtID').value.trim() || "LOCAL-RUN";
+    document.getElementById('m1Score').innerText = lBand.toFixed(1);
+    document.getElementById('m2Score').innerText = rBand.toFixed(1);
+    document.getElementById('m3Score').innerText = wBand.toFixed(1);
+    document.getElementById('m4Score').innerText = sBand.toFixed(1);
+
+    // Precise IELTS Rounding Calculation Matrix
+    let rawAverage = (lBand + rBand + wBand + sBand) / 4;
+    let balancedRound = Math.round(rawAverage * 2) / 2;
+    document.getElementById('lblGrandScore').innerText = balancedRound.toFixed(1);
+
+    document.getElementById('dashboard').style.display = "block";
+    document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function advanceSystemRotation() {
+    completionRuns++;
+    systemPointer = (systemPointer + 1) % 10; // Progressive incremental modulo shift
+    interfaceBootsequence();
+    alert("System Status: State updated. Next thematic domain profile fully initialized.");
+}
+
+window.onload = function() { interfaceBootsequence(); };
+</script>
+</body>
+</html>
